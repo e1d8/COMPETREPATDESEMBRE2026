@@ -25,11 +25,9 @@ export function summarizeResults({ participants, flashEnabled }) {
     regular: 0
   }));
   let totalScore = 0;
-  let bestScore = 0;
 
   for (const { results, total } of participants) {
     totalScore += total;
-    bestScore = Math.max(bestScore, total);
     for (const block of blocks) {
       const outcome = results[block.number];
       if (outcome === 'flash' && flashEnabled) {
@@ -40,18 +38,14 @@ export function summarizeResults({ participants, flashEnabled }) {
     }
   }
 
-  let completedCount = 0;
   for (const block of blocks) {
     block.completed = block.flash + block.regular;
     block.unrecorded = participantCount - block.completed;
-    completedCount += block.completed;
   }
 
   return {
     participantCount,
     averageScore: participantCount ? totalScore / participantCount : null,
-    bestScore: participantCount ? bestScore : null,
-    completedCount,
     blocks
   };
 }

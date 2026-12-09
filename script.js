@@ -1,15 +1,9 @@
 import { ConfigurationError } from './firestore-client.js';
-import { readDashboard, summarizeResults } from './results-reader.js';
+import { readDashboard, summarizeResults } from './results-reader.js?v=2';
 
 const byId = id => document.getElementById(id);
 const integer = new Intl.NumberFormat('ca-ES', { useGrouping: 'always' });
 const decimal = new Intl.NumberFormat('ca-ES', { useGrouping: 'always', maximumFractionDigits: 1 });
-const readTime = new Intl.DateTimeFormat('ca-ES', {
-  timeZone: 'Europe/Madrid',
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit'
-});
 
 const categories = new Map([
   ['general', 'General'],
@@ -35,11 +29,10 @@ function renderRanking(selection) {
   const ranked = general ? participants : participants.filter(entry => entry.category === category);
   const rows = document.createDocumentFragment();
 
-  ranked.forEach(({ dorsal, name, category, total }, index) => {
+  ranked.forEach(({ name, total }, index) => {
     const row = rankingTemplate.content.firstElementChild.cloneNode(true);
     row.querySelector('.rank-position').textContent = integer.format(index + 1);
     row.querySelector('.participant-name').textContent = name;
-    row.querySelector('.participant-details').textContent = `#${dorsal} · ${category}`;
     row.querySelector('.rank-points').textContent = integer.format(total);
     rows.append(row);
   });
@@ -74,8 +67,8 @@ for (const button of categoryButtons) {
   });
 }
 
-function renderScore(id, score, formatter) {
-  const value = byId(id);
+function renderAverageScore(score) {
+  const value = byId('average-score');
   if (score === null) {
     value.textContent = '—';
     return;
@@ -84,7 +77,7 @@ function renderScore(id, score, formatter) {
   const unit = document.createElement('span');
   unit.className = 'metric-unit';
   unit.textContent = 'pts';
-  value.replaceChildren(formatter.format(score), ' ', unit);
+  value.replaceChildren(decimal.format(score), ' ', unit);
 }
 
 function renderBlocks({ blocks, participantCount }, flashEnabled) {
@@ -99,12 +92,14 @@ function renderBlocks({ blocks, participantCount }, flashEnabled) {
   for (const block of blocks) {
     const row = blockTemplate.content.firstElementChild.cloneNode(true);
     row.querySelector('.block-name').textContent = `Bloc ${block.number}`;
-    row.querySelector('.block-total').textContent = `${integer.format(block.completed)} de ${participantsLabel} amb el bloc superat`;
+    row.querySelector('.block-fraction').textContent = `${integer.format(block.completed)}/${participantsLabel}`;
 
     for (const outcome of outcomes) {
       row.querySelector(`.fill-${outcome}`).style.flexGrow = block[outcome];
-      const count = row.querySelector(`[data-count="${outcome}"]`);
-      count.firstElementChild.textContent = integer.format(block[outcome]);
+    }
+    for (const count of row.querySelectorAll('[data-count]')) {
+      const outcome = count.dataset.count;
+      count.querySelector('strong').textContent = integer.format(block[outcome]);
       count.hidden = outcome === 'flash' && !flashEnabled;
     }
     rows.append(row);
@@ -119,23 +114,15 @@ async function loadResults() {
 
   try {
     const dashboard = await readDashboard();
-    const fetchedAt = new Date();
     participants = dashboard.participants;
     const summary = summarizeResults(dashboard);
 
     byId('participant-count').textContent = integer.format(summary.participantCount);
-    byId('completed-count').textContent = integer.format(summary.completedCount);
-    renderScore('average-score', summary.averageScore, decimal);
-    renderScore('best-score', summary.bestScore, integer);
+    renderAverageScore(summary.averageScore);
     renderRanking(categoryFromUrl());
     renderBlocks(summary, dashboard.flashEnabled);
 
-    const time = document.createElement('time');
-    time.dateTime = fetchedAt.toISOString();
-    time.textContent = readTime.format(fetchedAt);
-    dataStatus.dataset.state = 'ready';
-    dataStatus.replaceChildren('Dades consultades a les ', time);
-    byId('result-navigation').hidden = false;
+    dataStatus.hidden = true;
     results.hidden = false;
 
     const section = byId(location.hash.slice(1));
