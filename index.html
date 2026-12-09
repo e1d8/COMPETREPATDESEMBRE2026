@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ca-valencia">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15201f">
+  <meta name="description" content="Classificació i resultats per bloc del 1r Open Trepa’t, 12 de desembre de 2026.">
+  <title>Resultats · 1r Open Trepa’t</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contingut">Ves als resultats</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="https://trepatespai.com/">Trepa’t</a>
+      <a class="form-link" href="https://e1d8.github.io/FORMULARITREPATDESEMBRE2026/">
+        Formulari de puntuació <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contingut">
+    <header class="hero">
+      <div class="container hero-inner">
+        <div>
+          <p class="event-name">1r Open Trepa’t</p>
+          <h1>Resultats</h1>
+          <p class="event-date"><time datetime="2026-12-12">12 de desembre de 2026</time></p>
+        </div>
+        <img class="hero-art" src="assets/cabra-trepat.png" width="512" height="512" alt="">
+      </div>
+    </header>
+
+    <div class="container dashboard">
+      <div class="dashboard-tools">
+        <nav id="result-navigation" class="section-links" aria-label="Seccions dels resultats" hidden>
+          <a href="#classificacio">Classificació <span aria-hidden="true">↓</span></a>
+          <a href="#blocs">Blocs <span aria-hidden="true">↓</span></a>
+        </nav>
+        <p id="data-status" class="data-status" role="status"></p>
+      </div>
+      <noscript><p class="data-status" data-state="error">Activa JavaScript per a veure els resultats.</p></noscript>
+
+      <div id="results" hidden>
+        <section aria-labelledby="summary-title">
+          <h2 id="summary-title" class="sr-only">Resum de la competició</h2>
+          <dl class="metrics">
+            <div class="panel metric metric-cream">
+              <dt>Participants</dt>
+              <dd id="participant-count"></dd>
+            </div>
+            <div class="panel metric metric-teal">
+              <dt>Puntuació mitjana</dt>
+              <dd id="average-score"></dd>
+            </div>
+            <div class="panel metric metric-coral">
+              <dt>Millor puntuació</dt>
+              <dd id="best-score"></dd>
+            </div>
+            <div class="panel metric">
+              <dt>Blocs superats en total</dt>
+              <dd id="completed-count"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="results-grid">
+          <section id="classificacio" class="panel results-panel" aria-labelledby="ranking-title">
+            <h2 id="ranking-title">Classificació</h2>
+            <div class="category-buttons" role="group" aria-label="Categoria de la classificació">
+              <button type="button" data-category="general" aria-pressed="true" aria-controls="ranking-results">General</button>
+              <button type="button" data-category="femeni" aria-pressed="false" aria-controls="ranking-results">Femení</button>
+              <button type="button" data-category="masculi" aria-pressed="false" aria-controls="ranking-results">Masculí</button>
+            </div>
+            <div id="ranking-results">
+              <p id="ranking-status" class="empty-state" role="status"></p>
+              <table id="ranking-table" class="ranking-table" aria-label="Classificació de participants" hidden>
+                <colgroup>
+                  <col class="position-column">
+                  <col>
+                  <col class="points-column">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col"><span aria-hidden="true">Pos.</span><span class="sr-only">Posició</span></th>
+                    <th scope="col">Participant</th>
+                    <th scope="col">Punts</th>
+                  </tr>
+                </thead>
+                <tbody id="ranking-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="blocs" class="panel results-panel" aria-labelledby="blocks-title">
+            <h2 id="blocks-title">Resultats per bloc</h2>
+            <ul id="block-legend" class="legend" aria-label="Llegenda del gràfic">
+              <li id="flash-legend"><span class="legend-swatch fill-flash" aria-hidden="true"></span>Flaix</li>
+              <li><span class="legend-swatch fill-regular" aria-hidden="true"></span>Encadenat</li>
+              <li><span class="legend-swatch fill-unrecorded" aria-hidden="true"></span>Sense registre</li>
+            </ul>
+            <p id="blocks-empty" class="empty-state" hidden>Els blocs es mostraran quan hi haja participants.</p>
+            <ol id="block-list" class="block-list" role="list" aria-label="Resultats dels 30 blocs"></ol>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <a href="https://trepatespai.com/"><strong>Trepa’t</strong> · Espai d’Escalada</a>
+    </div>
+  </footer>
+
+  <template id="ranking-row">
+    <tr>
+      <td><span class="rank-position"></span></td>
+      <th scope="row">
+        <span class="participant-name" dir="auto"></span>
+        <span class="participant-details"></span>
+      </th>
+      <td class="rank-points"></td>
+    </tr>
+  </template>
+
+  <template id="block-row">
+    <li class="block-row">
+      <div class="block-heading">
+        <strong class="block-name"></strong>
+        <span class="block-total"></span>
+      </div>
+      <div class="block-bar" aria-hidden="true">
+        <span class="fill-flash"></span>
+        <span class="fill-regular"></span>
+        <span class="fill-unrecorded"></span>
+      </div>
+      <p class="block-counts">
+        <span data-count="flash">Flaix <strong></strong></span>
+        <span data-count="regular">Encadenat <strong></strong></span>
+        <span data-count="unrecorded">Sense registre <strong></strong></span>
+      </p>
+    </li>
+  </template>
+</body>
+</html>
