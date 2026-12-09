@@ -3,6 +3,7 @@ import { readDashboard, summarizeResults } from './results-reader.js?v=2';
 
 const byId = id => document.getElementById(id);
 const integer = new Intl.NumberFormat('ca-ES', { useGrouping: 'always' });
+const allowMotion = matchMedia('(prefers-reduced-motion: no-preference)');
 
 const categories = new Map([
   ['general', 'General'],
@@ -66,6 +67,33 @@ for (const button of categoryButtons) {
   });
 }
 
+function renderCount(element, count) {
+  const formatted = integer.format(count);
+  if (!allowMotion.matches || count === 0) {
+    element.textContent = formatted;
+    return;
+  }
+
+  const duration = 650;
+  let startedAt;
+  element.textContent = integer.format(0);
+
+  function advance(timestamp) {
+    startedAt ??= timestamp;
+    const progress = (timestamp - startedAt) / duration;
+    if (progress >= 1 || !allowMotion.matches) {
+      element.textContent = formatted;
+      return;
+    }
+
+    const eased = 1 - (1 - progress) ** 3;
+    element.textContent = integer.format(Math.floor(count * eased));
+    requestAnimationFrame(advance);
+  }
+
+  requestAnimationFrame(advance);
+}
+
 function renderAverageScore(score) {
   const value = byId('average-score');
   if (score === null) {
@@ -73,10 +101,30 @@ function renderAverageScore(score) {
     return;
   }
 
+  const number = document.createElement('span');
   const unit = document.createElement('span');
   unit.className = 'metric-unit';
   unit.textContent = 'pts';
-  value.replaceChildren(integer.format(Math.floor(score)), ' ', unit);
+  value.replaceChildren(number, ' ', unit);
+  renderCount(number, Math.floor(score));
+}
+
+function animateBlockBars(list) {
+  if (!allowMotion.matches || !('IntersectionObserver' in window)) return;
+
+  const visibleShare = .35;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < visibleShare) continue;
+      entry.target.classList.replace('bar-pending', 'bar-revealed');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: visibleShare });
+
+  for (const bar of list.querySelectorAll('.block-bar')) {
+    bar.classList.add('bar-pending');
+    observer.observe(bar);
+  }
 }
 
 function renderBlocks({ blocks, participantCount }, flashEnabled) {
@@ -104,7 +152,9 @@ function renderBlocks({ blocks, participantCount }, flashEnabled) {
     rows.append(row);
   }
 
-  byId('block-list').replaceChildren(rows);
+  const list = byId('block-list');
+  list.replaceChildren(rows);
+  animateBlockBars(list);
 }
 
 async function loadResults() {
@@ -116,7 +166,7 @@ async function loadResults() {
     participants = dashboard.participants;
     const summary = summarizeResults(dashboard);
 
-    byId('participant-count').textContent = integer.format(summary.participantCount);
+    renderCount(byId('participant-count'), summary.participantCount);
     renderAverageScore(summary.averageScore);
     renderRanking(categoryFromUrl());
     renderBlocks(summary, dashboard.flashEnabled);

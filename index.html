@@ -7,8 +7,8 @@
   <meta name="description" content="Classificació i resultats per bloc del 1r Open Trepa’t.">
   <title>Resultats · 1r Open Trepa’t</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script type="module" src="script.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script type="module" src="script.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#contingut">Ves als resultats</a>
@@ -93,7 +93,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <a href="https://trepatespai.com/"><strong>Trepa’t</strong> · Espai d’Escalada</a>
+      <a href="https://trepatespai.com/"><strong>Trepa’t</strong></a>
       <a class="form-link" href="https://e1d8.github.io/FORMULARITREPATDESEMBRE2026/">
         Formulari de puntuació <span aria-hidden="true">↗</span>
       </a>
@@ -114,22 +114,24 @@
     <li class="block-row">
       <div class="block-heading">
         <strong class="block-name"></strong>
-        <span class="block-total">
-          <span class="sr-only">Participants que han superat el bloc </span><span class="block-fraction"></span>
+        <span class="block-counts">
+          <span data-count="flash">
+            <span class="outcome-icon flash-icon" aria-hidden="true"></span><span class="sr-only">Flaix </span><strong></strong>
+          </span>
+          <span data-count="regular">
+            <span class="outcome-icon hoof-icon" aria-hidden="true"></span><span class="sr-only">Encadenat </span><strong></strong>
+          </span>
         </span>
       </div>
       <div class="block-bar" aria-hidden="true">
-        <span class="fill-flash"></span>
-        <span class="fill-regular"></span>
-        <span class="fill-unrecorded"></span>
+        <div class="block-fill">
+          <span class="fill-flash"></span>
+          <span class="fill-regular"></span>
+          <span class="fill-unrecorded"></span>
+        </div>
       </div>
-      <p class="block-counts">
-        <span data-count="flash">
-          <span class="outcome-icon flash-icon" aria-hidden="true"></span><span class="sr-only">Flaix </span><strong></strong>
-        </span>
-        <span data-count="regular">
-          <span class="outcome-icon hoof-icon" aria-hidden="true"></span><span class="sr-only">Encadenat </span><strong></strong>
-        </span>
+      <p class="block-total">
+        <span class="sr-only">Participants que han superat el bloc </span><span class="block-fraction"></span>
       </p>
     </li>
   </template>

@@ -346,7 +346,7 @@ a, button { touch-action: manipulation; }
 .block-heading {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: .1rem .5rem;
   margin-block-end: .3rem;
@@ -354,10 +354,9 @@ a, button { touch-action: manipulation; }
 
 .block-name { color: var(--petrol); font-size: .9375rem; font-weight: 900; }
 .block-total, .block-counts { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
-.block-total { font-weight: 700; }
+.block-total { margin-block-start: .3rem; font-weight: 700; text-align: end; }
 
 .block-bar {
-  display: flex;
   block-size: .875rem;
   overflow: hidden;
   border: 1px solid var(--petrol);
@@ -365,13 +364,15 @@ a, button { touch-action: manipulation; }
   background: var(--sand);
 }
 
-.block-bar > span { flex: 0 1 0; }
+.block-fill { display: flex; block-size: 100%; }
+.block-fill > span { flex: 0 1 0; }
 
 .block-counts {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: .15rem .75rem;
-  margin-block-start: .3rem;
+  margin-inline-start: auto;
 }
 
 .block-counts > span { display: inline-flex; align-items: center; gap: .3rem; }
@@ -396,6 +397,11 @@ a, button { touch-action: manipulation; }
   to { opacity: 1; transform: none; }
 }
 
+@keyframes fill-bar {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy, .hero-art, .data-status, .metric, .results-panel {
     animation: enter 320ms cubic-bezier(.22, .61, .36, 1) both;
@@ -404,6 +410,14 @@ a, button { touch-action: manipulation; }
   .hero-art, .metric + .metric { animation-delay: 45ms; }
   .results-panel { animation-delay: 85ms; }
   .results-panel + .results-panel { animation-delay: 120ms; }
+
+  .ranking-table tbody tr { animation: enter 260ms ease-out both; }
+  .ranking-table tbody tr:nth-child(n + 2) { animation-delay: 25ms; }
+  .ranking-table tbody tr:nth-child(n + 3) { animation-delay: 50ms; }
+  .ranking-table tbody tr:nth-child(n + 4) { animation-delay: 75ms; }
+
+  .bar-pending .block-fill { clip-path: inset(0 100% 0 0); }
+  .bar-revealed .block-fill { animation: fill-bar 550ms cubic-bezier(.22, .61, .36, 1) both; }
 }
 
 @media (hover: hover) {
