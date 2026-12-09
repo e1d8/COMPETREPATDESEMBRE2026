@@ -122,6 +122,7 @@ function animateBlockBars(list) {
   }, { threshold: visibleShare });
 
   for (const bar of list.querySelectorAll('.block-bar')) {
+    if (bar.querySelector('.block-fill').hidden) continue;
     bar.classList.add('bar-pending');
     observer.observe(bar);
   }
@@ -141,6 +142,9 @@ function renderBlocks({ blocks, participantCount }, flashEnabled) {
     row.querySelector('.block-name').textContent = `Bloc ${block.number}`;
     row.querySelector('.block-fraction').textContent = `${integer.format(block.completed)}/${participantsLabel}`;
 
+    const fill = row.querySelector('.block-fill');
+    fill.style.flexGrow = block.completed;
+    fill.hidden = block.completed === 0;
     for (const outcome of outcomes) {
       row.querySelector(`.fill-${outcome}`).style.flexGrow = block[outcome];
     }

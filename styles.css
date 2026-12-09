@@ -357,6 +357,7 @@ a, button { touch-action: manipulation; }
 .block-total { margin-block-start: .3rem; font-weight: 700; text-align: end; }
 
 .block-bar {
+  display: flex;
   block-size: .875rem;
   overflow: hidden;
   border: 1px solid var(--petrol);
@@ -364,8 +365,8 @@ a, button { touch-action: manipulation; }
   background: var(--sand);
 }
 
-.block-fill { display: flex; block-size: 100%; }
-.block-fill > span { flex: 0 1 0; }
+.block-fill { display: flex; }
+.block-bar > *, .block-fill > span { flex: 0 1 0; }
 
 .block-counts {
   display: flex;
@@ -388,7 +389,7 @@ a, button { touch-action: manipulation; }
 
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .75rem; }
 .footer a { display: inline-flex; align-items: center; gap: .25rem; min-block-size: 2.75rem; text-decoration: none; }
-.footer strong { font-weight: 900; }
+.footer strong { font-size: 1rem; font-weight: 900; }
 .form-link span { color: var(--coral); font-size: 1.0625rem; }
 .footer :focus-visible { outline-color: var(--cream); }
 
