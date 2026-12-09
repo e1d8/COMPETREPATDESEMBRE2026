@@ -411,13 +411,13 @@ a, button { touch-action: manipulation; }
   .results-panel { animation-delay: 85ms; }
   .results-panel + .results-panel { animation-delay: 120ms; }
 
-  .ranking-table tbody tr { animation: enter 260ms ease-out both; }
-  .ranking-table tbody tr:nth-child(n + 2) { animation-delay: 25ms; }
-  .ranking-table tbody tr:nth-child(n + 3) { animation-delay: 50ms; }
-  .ranking-table tbody tr:nth-child(n + 4) { animation-delay: 75ms; }
+  .ranking-table tbody tr { animation: enter 520ms ease-out both; }
+  .ranking-table tbody tr:nth-child(n + 2) { animation-delay: 50ms; }
+  .ranking-table tbody tr:nth-child(n + 3) { animation-delay: 100ms; }
+  .ranking-table tbody tr:nth-child(n + 4) { animation-delay: 150ms; }
 
   .bar-pending .block-fill { clip-path: inset(0 100% 0 0); }
-  .bar-revealed .block-fill { animation: fill-bar 550ms cubic-bezier(.22, .61, .36, 1) both; }
+  .bar-revealed .block-fill { animation: fill-bar 1.2s ease-in-out both; }
 }
 
 @media (hover: hover) {
