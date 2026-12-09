@@ -357,16 +357,14 @@ a, button { touch-action: manipulation; }
 .block-total { margin-block-start: .3rem; font-weight: 700; text-align: end; }
 
 .block-bar {
-  display: flex;
   block-size: .875rem;
   overflow: hidden;
   border: 1px solid var(--petrol);
   border-radius: 999px;
-  background: var(--sand);
 }
 
-.block-fill { display: flex; }
-.block-bar > *, .block-fill > span { flex: 0 1 0; }
+.block-fill { display: flex; block-size: 100%; }
+.block-fill > span { flex: 0 1 0; }
 
 .block-counts {
   display: flex;

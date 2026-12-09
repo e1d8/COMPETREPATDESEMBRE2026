@@ -40,7 +40,6 @@ export function summarizeResults({ participants, flashEnabled }) {
 
   for (const block of blocks) {
     block.completed = block.flash + block.regular;
-    block.unrecorded = participantCount - block.completed;
   }
 
   return {

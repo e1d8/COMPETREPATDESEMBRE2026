@@ -1,5 +1,5 @@
 import { ConfigurationError } from './firestore-client.js';
-import { readDashboard, summarizeResults } from './results-reader.js?v=2';
+import { readDashboard, summarizeResults } from './results-reader.js?v=3';
 
 const byId = id => document.getElementById(id);
 const integer = new Intl.NumberFormat('ca-ES', { useGrouping: 'always' });
@@ -10,7 +10,7 @@ const categories = new Map([
   ['femeni', 'Femení'],
   ['masculi', 'Masculí']
 ]);
-const outcomes = ['flash', 'regular', 'unrecorded'];
+const outcomes = ['flash', 'regular'];
 const categoryButtons = document.querySelectorAll('.category-buttons button');
 const rankingTemplate = byId('ranking-row');
 const blockTemplate = byId('block-row');
@@ -143,7 +143,7 @@ function renderBlocks({ blocks, participantCount }, flashEnabled) {
     row.querySelector('.block-fraction').textContent = `${integer.format(block.completed)}/${participantsLabel}`;
 
     const fill = row.querySelector('.block-fill');
-    fill.style.flexGrow = block.completed;
+    fill.style.inlineSize = `${(block.completed / participantCount) * 100}%`;
     fill.hidden = block.completed === 0;
     for (const outcome of outcomes) {
       row.querySelector(`.fill-${outcome}`).style.flexGrow = block[outcome];
