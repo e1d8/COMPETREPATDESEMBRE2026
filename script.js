@@ -3,7 +3,6 @@ import { readDashboard, summarizeResults } from './results-reader.js?v=2';
 
 const byId = id => document.getElementById(id);
 const integer = new Intl.NumberFormat('ca-ES', { useGrouping: 'always' });
-const decimal = new Intl.NumberFormat('ca-ES', { useGrouping: 'always', maximumFractionDigits: 1 });
 
 const categories = new Map([
   ['general', 'General'],
@@ -77,7 +76,7 @@ function renderAverageScore(score) {
   const unit = document.createElement('span');
   unit.className = 'metric-unit';
   unit.textContent = 'pts';
-  value.replaceChildren(decimal.format(score), ' ', unit);
+  value.replaceChildren(integer.format(Math.floor(score)), ' ', unit);
 }
 
 function renderBlocks({ blocks, participantCount }, flashEnabled) {

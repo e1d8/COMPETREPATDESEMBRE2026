@@ -124,14 +124,12 @@ a, button { touch-action: manipulation; }
 }
 
 .hero h1 {
-  margin-block: .2rem .4rem;
+  margin-block-start: .2rem;
   font: 400 clamp(2.55rem, 11vw, 5.5rem)/1.07 Anton, var(--font-body);
   text-transform: uppercase;
   text-shadow: 2px 2px 0 var(--cream);
   overflow-wrap: anywhere;
 }
-
-.event-date { font-size: clamp(.75rem, 2.4vw, .9375rem); font-weight: 700; }
 
 .hero-art {
   display: block;
@@ -328,8 +326,8 @@ a, button { touch-action: manipulation; }
 .outcome-icon {
   display: block;
   flex: none;
-  inline-size: .875rem;
-  block-size: .875rem;
+  inline-size: .6875rem;
+  block-size: .6875rem;
   background: var(--petrol);
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
@@ -390,7 +388,23 @@ a, button { touch-action: manipulation; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .75rem; }
 .footer a { display: inline-flex; align-items: center; gap: .25rem; min-block-size: 2.75rem; text-decoration: none; }
 .footer strong { font-weight: 900; }
+.form-link span { color: var(--coral); font-size: 1.0625rem; }
 .footer :focus-visible { outline-color: var(--cream); }
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(.5rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy, .hero-art, .data-status, .metric, .results-panel {
+    animation: enter 320ms cubic-bezier(.22, .61, .36, 1) both;
+  }
+
+  .hero-art, .metric + .metric { animation-delay: 45ms; }
+  .results-panel { animation-delay: 85ms; }
+  .results-panel + .results-panel { animation-delay: 120ms; }
+}
 
 @media (hover: hover) {
   .footer a:hover { text-decoration: underline; }
@@ -405,8 +419,8 @@ a, button { touch-action: manipulation; }
 
 @media (orientation: landscape) and (max-height: 32rem) {
   .hero-inner { padding-block: .5rem; }
-  .event-name, .event-date { font-size: .75rem; }
-  .hero h1 { margin-block: .125rem .25rem; font-size: clamp(2.35rem, 6vw, 2.875rem); }
+  .event-name { font-size: .75rem; }
+  .hero h1 { margin-block-start: .125rem; font-size: clamp(2.35rem, 6vw, 2.875rem); }
   .hero-art { inline-size: 4.25rem; }
   .dashboard { padding-block-start: .625rem; }
   .metrics { margin-block-end: .875rem; }
