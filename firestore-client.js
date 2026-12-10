@@ -1,5 +1,5 @@
 import { firebaseConfig } from './firebase-config.js?v=1';
-import { createScoring, eventId } from './scoring.js?v=1';
+import { eventId } from './scoring.js?v=1';
 
 export class ConfigurationError extends Error {}
 
@@ -24,13 +24,4 @@ async function connect() {
   ]);
   const app = initializeApp(firebaseConfig, eventId);
   return { db: sdk.getFirestore(app), sdk };
-}
-
-export async function loadScoring({ db, sdk }) {
-  const snapshot = await sdk.getDoc(sdk.doc(db, 'events', eventId));
-  try {
-    return createScoring(snapshot.data()?.scoringJson);
-  } catch (error) {
-    throw new ConfigurationError('La puntuació de la classificatòria encara no està configurada.', { cause: error });
-  }
 }

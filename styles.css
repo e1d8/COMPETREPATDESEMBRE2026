@@ -442,3 +442,10 @@ a, button { touch-action: manipulation; }
   .metric dd { font-size: 1.65rem; }
   .results-panel { padding: .75rem; }
 }
+
+.publication-date {
+  margin: 0 0 .65rem;
+  color: var(--muted);
+  font-size: .75rem;
+  text-align: end;
+}

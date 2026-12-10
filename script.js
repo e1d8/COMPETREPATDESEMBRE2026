@@ -1,8 +1,12 @@
-import { ConfigurationError } from './firestore-client.js';
-import { readDashboard, summarizeResults } from './results-reader.js?v=3';
+import { ConfigurationError } from './firestore-client.js?v=2';
+import { readDashboard, summarizeResults } from './results-reader.js?v=4';
+import { rankParticipants } from './public-results.js?v=1';
 
 const byId = id => document.getElementById(id);
 const integer = new Intl.NumberFormat('ca-ES', { useGrouping: 'always' });
+const publicationFormat = new Intl.DateTimeFormat('ca-ES', {
+  dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Madrid'
+});
 const allowMotion = matchMedia('(prefers-reduced-motion: no-preference)');
 
 const categories = new Map([
@@ -29,13 +33,13 @@ function renderRanking(selection) {
   const ranked = general ? participants : participants.filter(entry => entry.category === category);
   const rows = document.createDocumentFragment();
 
-  ranked.forEach(({ name, total }, index) => {
+  for (const { name, total, position } of rankParticipants(ranked)) {
     const row = rankingTemplate.content.firstElementChild.cloneNode(true);
-    row.querySelector('.rank-position').textContent = integer.format(index + 1);
+    row.querySelector('.rank-position').textContent = integer.format(position);
     row.querySelector('.participant-name').textContent = name;
     row.querySelector('.rank-points').textContent = integer.format(total);
     rows.append(row);
-  });
+  }
 
   for (const button of categoryButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.category === selection));
@@ -167,7 +171,15 @@ async function loadResults() {
 
   try {
     const dashboard = await readDashboard();
+    if (!dashboard) {
+      dataStatus.dataset.state = 'empty';
+      dataStatus.textContent = 'La classificació encara no està disponible. Recarrega la pàgina més tard.';
+      return;
+    }
     participants = dashboard.participants;
+    const publicationTime = byId('publication-time');
+    publicationTime.dateTime = dashboard.publishedAt.toISOString();
+    publicationTime.textContent = publicationFormat.format(dashboard.publishedAt);
     const summary = summarizeResults(dashboard);
 
     renderCount(byId('participant-count'), summary.participantCount);
