@@ -1,5 +1,5 @@
-import { ConfigurationError } from './firestore-client.js?v=2';
-import { readDashboard, summarizeResults } from './results-reader.js?v=4';
+import { readArchivedResults } from './archive-reader.js?v=1';
+import { summarizeResults } from './results-reader.js?v=5';
 import { rankParticipants } from './public-results.js?v=1';
 
 const byId = id => document.getElementById(id);
@@ -170,12 +170,7 @@ async function loadResults() {
   dataStatus.textContent = 'S’estan carregant els resultats…';
 
   try {
-    const dashboard = await readDashboard();
-    if (!dashboard) {
-      dataStatus.dataset.state = 'empty';
-      dataStatus.textContent = 'La classificació encara no està disponible. Recarrega la pàgina més tard.';
-      return;
-    }
+    const dashboard = await readArchivedResults();
     participants = dashboard.participants;
     const publicationTime = byId('publication-time');
     publicationTime.dateTime = dashboard.publishedAt.toISOString();
@@ -192,11 +187,9 @@ async function loadResults() {
 
     const section = byId(location.hash.slice(1));
     if (results.contains(section)) section.scrollIntoView();
-  } catch (error) {
+  } catch {
     dataStatus.dataset.state = 'error';
-    dataStatus.textContent = error instanceof ConfigurationError
-      ? `${error.message} Recarrega la pàgina per tornar-ho a provar.`
-      : 'No s’han pogut carregar els resultats. Comprova la connexió i recarrega la pàgina.';
+    dataStatus.textContent = 'No s’ha pogut carregar l’arxiu de resultats. Recarrega la pàgina per tornar-ho a provar.';
   }
 }
 

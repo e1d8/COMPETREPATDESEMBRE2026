@@ -1,4 +1,3 @@
-import { openFirestore } from './firestore-client.js?v=2';
 import { readPublicResults } from './public-results.js?v=1';
 import { blockCount } from './scoring.js?v=1';
 
@@ -6,7 +5,9 @@ let dashboard;
 
 export async function readDashboard(client) {
   if (client) return readPublicResults(client);
-  dashboard ??= openFirestore().then(readPublicResults);
+  dashboard ??= import('./firestore-client.js?v=2')
+    .then(({ openFirestore }) => openFirestore())
+    .then(readPublicResults);
   return dashboard;
 }
 
